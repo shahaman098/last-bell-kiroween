@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A one-minute ghost railway timetable puzzle.">
+  <title>Last Bell · Velmoor Station</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.mjs" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="station">VELMOOR STATION</p>
+      <h1>Last Bell</h1>
+      <p>The Wraithbound Express is coming. Make three boarding calls before the station closes.</p>
+    </header>
+    <section id="shift" aria-labelledby="watch-title">
+      <div class="clock">
+        <div><p id="shift-name"></p><h2 id="watch-title" tabindex="-1"></h2></div>
+        <time id="hour"></time>
+      </div>
+      <div id="cards" class="cards" role="group" aria-label="Platform notices"></div>
+      <div class="decision-bar">
+        <button id="guard" type="button">Ask the station guard</button>
+        <button class="next" id="next" type="button" hidden>Next watch</button>
+      </div>
+      <p class="result" id="result" role="status"></p>
+    </section>
+    <section class="summary" id="summary" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title" tabindex="-1">Shift complete</h2>
+      <p id="score"></p>
+      <div class="summary-actions">
+        <button class="next" id="again" type="button">Play again</button>
+        <button id="other-shift" type="button">Play fog shift</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

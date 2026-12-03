@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify timetable changes",
+      "description": "Run the deterministic station-rule tests after Kiro saves timetable logic, shift data, or tests.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(logic|logic\\.test|shifts)\\.mjs$",
+      "action": { "type": "command", "command": "node --test logic.test.mjs" },
+      "timeout": 20
+    }
+  ]
+}
