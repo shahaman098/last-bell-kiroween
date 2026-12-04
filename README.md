@@ -7,7 +7,7 @@ the boarding call, and the station guard settles what the paper cannot.
 
 - **Play:** https://shahaman098.github.io/last-bell-kiroween/
 - **Record office:** https://shahaman098.github.io/last-bell-kiroween/records.html
-- **Video:** https://youtu.be/OGRr5jLAj88
+- **Video:** https://youtu.be/OGRr5jLAj88 (61 s judge demo; `last-bell-demo-2026.mp4` in this repo)
 - **Licence:** MIT
 
 ## The problem the engine solves

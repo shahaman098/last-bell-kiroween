@@ -61,6 +61,36 @@
 }
 .hour-control input[type="range"] { flex: 1 1 11rem; accent-color: var(--brass); min-width: 0; }
 
+.deck-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin-block: -.4rem 1.2rem;
+}
+.deck-control label {
+  font-family: ui-monospace, monospace;
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.deck-control select {
+  font: inherit;
+  color: #f3e2c8;
+  background: linear-gradient(#241d2e, #1a1523);
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  padding: .48rem 2rem .48rem .7rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--brass) 50%),
+    linear-gradient(135deg, var(--brass) 50%, transparent 50%);
+  background-position: calc(100% - 1.05rem) 1.02rem, calc(100% - .75rem) 1.02rem;
+  background-size: .3rem .3rem, .3rem .3rem;
+  background-repeat: no-repeat;
+}
+.deck-control select:focus-visible { outline: 2px solid #ffe5aa; outline-offset: 3px; }
+
 .ruling {
   position: relative;
   border: 1px solid var(--border);
