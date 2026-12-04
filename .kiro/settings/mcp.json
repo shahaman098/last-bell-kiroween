@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "last-bell": {
+      "command": "node",
+      "args": [
+        "mcp-server.mjs"
+      ],
+      "env": {},
+      "timeout": 8000
+    }
+  }
+}

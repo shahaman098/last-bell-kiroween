@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Velmoor record office: every notice, correction and rumour, and the engine's ruling for each hour.">
+  <title>Record Office · Velmoor Station</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="records.css">
+  <script src="records.mjs" type="module"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="station">VELMOOR STATION</p>
+      <h1>Record Office</h1>
+      <p class="office-intro">The station's filing room. Choose an hour to see which record the precedence engine holds in force, and why.</p>
+      <a class="backlink" href="index.html">Back to the platform</a>
+    </header>
+
+    <section aria-labelledby="hour-heading">
+      <h2 id="hour-heading" class="visually-hidden">Hour control</h2>
+      <div class="hour-control">
+        <button id="prev-hour" type="button" aria-label="Previous hour">Prev</button>
+        <label for="hour-slider">Hour</label>
+        <output id="hour-label" for="hour-slider">20:00</output>
+        <input id="hour-slider" type="range" min="17" max="24" step="1" value="20"
+               aria-describedby="hour-label">
+        <button id="next-hour" type="button" aria-label="Next hour">Next</button>
+      </div>
+    </section>
+
+    <section class="ruling" id="ruling" data-status="none" aria-live="polite" aria-labelledby="ruling-heading">
+      <span class="status" id="ruling-status">No ruling yet</span>
+      <h2 id="ruling-heading">Ruling at <span id="ruling-hour">20:00</span></h2>
+      <p id="ruling-explain"></p>
+      <p class="reason" id="ruling-reason"></p>
+    </section>
+
+    <section aria-labelledby="records-heading">
+      <div class="records-table-wrap">
+        <table class="records">
+          <caption id="records-caption">Station records at <span id="table-hour">20:00</span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Issuer</th>
+              <th scope="col">Kind</th>
+              <th scope="col">Effective</th>
+              <th scope="col">Slot</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody id="record-rows"></tbody>
+        </table>
+      </div>
+      <p class="footnote">Rumours never control the timetable. A record is in force from its start hour up to, but not including, its expiry. When the newest official records disagree, only the station guard can settle the platform.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* records.css — the record office, layered over styles.css. No inline styles. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.office-intro { margin-block: .5rem .9rem; max-width: 36rem; color: #cdbda9; font-style: italic; }
+
+.backlink {
+  display: inline-block;
+  color: var(--brass);
+  text-decoration: none;
+  font-family: ui-monospace, monospace;
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201, 160, 90, .35);
+  padding-bottom: .2rem;
+  margin-bottom: 1.4rem;
+}
+.backlink:hover,
+.backlink:focus-visible { color: var(--lamplight); border-color: var(--lamplight); }
+
+.hour-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-block: 1.4rem;
+  padding: .9rem 1rem;
+  background: linear-gradient(#1d1729, #151020);
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .45);
+}
+.hour-control label {
+  font-family: ui-monospace, monospace;
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.hour-control output {
+  color: var(--lamplight);
+  background: linear-gradient(#221a2b, #171220);
+  border: 1px solid var(--brass-dim);
+  border-radius: .3rem;
+  font: 700 1.2rem/1 ui-monospace, monospace;
+  padding: .5rem .7rem;
+  min-width: 5ch;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(255, 190, 105, .5);
+}
+.hour-control input[type="range"] { flex: 1 1 11rem; accent-color: var(--brass); min-width: 0; }
+
+.ruling {
+  position: relative;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brass);
+  background:
+    linear-gradient(160deg, rgba(255, 190, 110, .05), transparent 55%),
+    linear-gradient(#1d1729, #141020);
+  border-radius: .35rem;
+  padding: 1rem 1.1rem;
+  margin-block: 1rem 1.6rem;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, .5);
+}
+.ruling[data-status="resolved"] { border-left-color: var(--sage); }
+.ruling[data-status="conflict"] { border-left-color: var(--rose); }
+.ruling[data-status="none"] { border-left-color: #8a8296; }
+.ruling h2 {
+  margin: 0 0 .45rem;
+  font: 700 clamp(1.2rem, 3vw, 1.6rem)/1.15 Georgia, serif;
+  color: #fdf3e0;
+}
+.ruling h2 span { color: var(--lamplight); }
+.ruling .status {
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  font-size: .66rem;
+  font-family: ui-monospace, monospace;
+  display: block;
+  margin-bottom: .35rem;
+}
+.ruling[data-status="resolved"] .status { color: var(--sage); }
+.ruling[data-status="conflict"] .status { color: var(--rose); }
+.ruling[data-status="none"] .status { color: #a79cae; }
+.ruling p { margin: 0; color: #e3d5c0; }
+.ruling .reason {
+  color: #9d8fa6;
+  font-size: .7rem;
+  margin-top: .55rem;
+  font-family: ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+
+.records-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: .35rem;
+  background: #120e1b;
+}
+
+table.records {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+table.records caption {
+  text-align: left;
+  color: var(--brass);
+  font-size: .68rem;
+  font-family: ui-monospace, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: .8rem .85rem .1rem;
+}
+table.records caption span { color: var(--lamplight); }
+table.records th,
+table.records td {
+  border-bottom: 1px solid rgba(74, 59, 69, .6);
+  padding: .6rem .7rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+table.records thead th {
+  background: #191322;
+  color: var(--brass);
+  font-size: .66rem;
+  font-family: ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-bottom-color: var(--brass-dim);
+}
+table.records tbody tr:last-child th,
+table.records tbody tr:last-child td { border-bottom: 0; }
+table.records tbody th { font-weight: 600; color: #f0e2ca; }
+table.records td { color: #cfc0ae; }
+table.records td.state {
+  font-family: ui-monospace, monospace;
+  font-size: .7rem;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+table.records td.state[data-state="controlling"] { color: var(--sage); font-weight: 700; }
+table.records td.state[data-state="active"] { color: var(--lamplight); }
+table.records td.state[data-state="rumour"] { color: #9a8fa8; font-style: italic; }
+table.records td.state[data-state="future"],
+table.records td.state[data-state="expired"] { color: #7d7488; }
+table.records tr[data-state="rumour"] th,
+table.records tr[data-state="rumour"] td { background: #17121f; }
+table.records td.window { white-space: nowrap; font-family: ui-monospace, monospace; font-size: .76rem; }
+
+.footnote {
+  color: #9d8fa6;
+  font-size: .84rem;
+  font-style: italic;
+  margin-top: .9rem;
+  max-width: 42rem;
+}
+
+@media (max-width: 500px) {
+  table.records { font-size: .78rem; }
+  table.records th, table.records td { padding: .45rem .45rem; }
+  table.records td.window { white-space: normal; }
+  table.records td.state { white-space: normal; }
+}

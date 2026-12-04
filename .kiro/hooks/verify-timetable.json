@@ -3,11 +3,19 @@
   "hooks": [
     {
       "name": "Verify timetable changes",
-      "description": "Run the deterministic station-rule tests after Kiro saves timetable logic, shift data, or tests.",
+      "description": "Run every deterministic and property test after Kiro saves the engine, shift data, tests or the MCP server.",
       "trigger": "PostFileSave",
-      "matcher": "(^|/)(logic|logic\\.test|shifts)\\.mjs$",
-      "action": { "type": "command", "command": "node --test logic.test.mjs" },
-      "timeout": 20
+      "matcher": "(^|/)(engine|engine\\.test|logic|logic\\.test|shifts|pbt|pbt\\.test|mcp-server)\\.mjs$",
+      "action": { "type": "command", "command": "node --test && node mcp-server.mjs --self-test" },
+      "timeout": 60
+    },
+    {
+      "name": "Check the record office still renders",
+      "description": "Confirm the record office and game modules parse after a save to the view layer.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(records\\.mjs|app\\.mjs)$",
+      "action": { "type": "command", "command": "node --check records.mjs && node --check app.mjs && node --test" },
+      "timeout": 60
     }
   ]
 }

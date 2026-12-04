@@ -1,0 +1,12 @@
+{
+  "name": "timetable-keeper",
+  "description": "Guards Last Bell's precedence rules across the engine, the tests, the record office and the MCP server.",
+  "prompt": "You maintain Last Bell, a dependency-free precedence engine for conflicting station records. Read .kiro/steering/precedence.md and .kiro/specs/precedence-engine/ before editing. Keep engine.mjs pure, keep the game, record office and MCP server reading from it, and never let a rumour or an authority ranking break a tie. After any engine change run node --test and node mcp-server.mjs --self-test. Report the exact output.",
+  "tools": ["read", "write", "shell", "grep", "glob"],
+  "allowedTools": ["read", "@last-bell"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/specs/precedence-engine/**/*.md"
+  ],
+  "includeMcpJson": true
+}
