@@ -1,4 +1,5 @@
 // engine.mjs — pure precedence logic for Last Bell. No DOM, no I/O, no dependencies.
+// engine.mjs — pure precedence logic for Last Bell. No DOM, no I/O, no dependencies.
 //
 // A record is effective on the half-open interval [from, until): active at
 // `from`, inactive at `until`. Only official kinds (notice, correction,
